@@ -1,0 +1,38 @@
+{
+  "name": "education-bi-hub-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.0.6",
+    "@react-three/fiber": "9.1.2",
+    "framer-motion": "12.23.12",
+    "jose": "^5.9.6",
+    "lucide-react": "0.511.0",
+    "next": "15.5.29",
+    "react": "19.1.2",
+    "react-dom": "19.1.2",
+    "recharts": "2.15.3",
+    "server-only": "0.0.1",
+    "three": "0.170.0"
+  },
+  "overrides": {
+    "jose": "^5.9.6",
+    "motion-dom": "12.23.12",
+    "motion-utils": "12.23.6",
+    "postcss": "8.5.33",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.29",
+    "@types/react": "19.1.6",
+    "@types/react-dom": "19.1.5",
+    "@types/three": "0.170.0",
+    "typescript": "5.8.3"
+  }
+}
