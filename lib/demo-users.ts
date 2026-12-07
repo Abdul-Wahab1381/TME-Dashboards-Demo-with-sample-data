@@ -79,11 +79,6 @@ export function findByEmail(email: string): Rec | null {
   return null;
 }
 
-export function verifyLogin(email: string, password: string): UserAccessProfile | null {
-  const r = findByEmail(email);
-  return r && r.password === password ? strip(r) : null;
-}
-
 export function createUser(input: {
   name: string;
   email: string;

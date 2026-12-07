@@ -2,39 +2,16 @@ import "server-only";
 import { NextResponse } from "next/server";
 import { canAccessDashboard, type UserAccessProfile } from "@/lib/access";
 import { getUser } from "@/lib/demo-users";
-import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/session";
 
 type Ok = { ok: true; profile: UserAccessProfile };
 type Fail = { ok: false; response: NextResponse };
 
-function readCookie(req: Request, name: string): string | null {
-  const header = req.headers.get("cookie");
-  if (!header) return null;
-  for (const part of header.split(";")) {
-    const i = part.indexOf("=");
-    if (i > 0 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
-  }
-  return null;
-}
-
-/** Reads the signed session cookie and returns the user's current profile. */
-export async function verifyRequestUser(req: Request): Promise<Ok | Fail> {
-  const session = await verifySessionToken(readCookie(req, SESSION_COOKIE_NAME));
-  if (!session) {
+/** There is no login: every request runs as the demo admin. */
+export async function verifyRequestUser(_req: Request): Promise<Ok | Fail> {
+  const profile = getUser("u-admin");
+  if (!profile) {
     return { ok: false, response: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
   }
-  const now = new Date().toISOString();
-  // Prefer the live profile (so disabling a user takes effect); fall back to the session copy.
-  const profile: UserAccessProfile = getUser(session.uid) ?? {
-    uid: session.uid,
-    email: session.email,
-    name: session.name,
-    role: session.role,
-    allowedDashboards: session.allowedDashboards,
-    active: session.active,
-    createdAt: now,
-    updatedAt: now,
-  };
   return { ok: true, profile };
 }
 

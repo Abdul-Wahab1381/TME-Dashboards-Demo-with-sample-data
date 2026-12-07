@@ -11,15 +11,7 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-Sign in with a demo account:
-
-| Email | Password | Access |
-|---|---|---|
-| admin@demo.edu | Admin@123 | everything, plus the Admin page |
-| analyst@demo.edu | Demo@123 | 5 dashboards |
-| viewer@demo.edu | Demo@123 | One-Pager only |
-
-Optional environment variables are in `.env.example` (`SESSION_SECRET`, demo passwords).
+There is no login: the app opens straight to the hub and runs as a demo admin.
 
 ## The 19 dashboards
 
@@ -40,7 +32,7 @@ lib/sample/           the sample data
   strength-admissions.ts, hr.ts, ops.ts   data for the "loader" dashboards
   raw.ts + mock-client.ts                 table-shaped rows for the "raw row" dashboards
 lib/data-utils.ts     12-hour in-memory cache + small helpers
-lib/demo-users.ts     in-memory demo users (Admin page works; resets on restart)
+lib/demo-users.ts     in-memory demo users shown on the Admin page (resets on restart)
 ```
 
 The numbers are deterministic (same on every run) and always end yesterday, so the dashboards look current.
@@ -49,5 +41,5 @@ The numbers are deterministic (same on every run) and always end yesterday, so t
 
 Each `lib/data/<dashboard>` module only needs the same row shapes the sample code returns.
 Replace the call into `lib/sample/...` (or `mockBigQuery` in the raw-row services) with your own query,
-and replace `lib/demo-users.ts` and `lib/server-auth.ts` with real authentication and hashed passwords.
-Do not deploy the demo login with real data.
+and add real authentication (see `lib/server-auth.ts`) before using real data.
+This demo has no login, so do not connect real data to it.
