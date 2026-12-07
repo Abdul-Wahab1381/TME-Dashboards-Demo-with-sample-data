@@ -543,8 +543,8 @@ const EXACT_TOOLTIPS: Record<string, TooltipMeta> = {
     howCalculated: "Certificates ÷ certified staff in the current selection.",
   },
   "NSE in-house trainings": {
-    whatItShows: "Certificates from NSE's own programmes such as MFTL, MEYP, PGCC, MIPD and TDC.",
-    howCalculated: "Certificates whose name, awarding body or description contains a NSE programme keyword (MFTL, MEYP, PGCC, MIPD, TDC, Millennium, NSE).",
+    whatItShows: "Certificates from NSE's own programmes such as Northstar Academy courses.",
+    howCalculated: "Certificates whose name, awarding body or description contains a NSE programme keyword (for example “Northstar” or “NSE”).",
   },
   "Certified in last 3 years": {
     whatItShows: "Staff who earned at least one certificate in the current year or the two years before.",
@@ -556,7 +556,7 @@ const EXACT_TOOLTIPS: Record<string, TooltipMeta> = {
   },
   "Certificates by type": {
     whatItShows: "Certificates grouped into types, because names are typed by hand.",
-    howCalculated: "Keyword rules on the certificate name, awarding body and description (e.g. MFTL → NSE in-house, MIEE → Microsoft, IELTS → English); the rest is Other.",
+    howCalculated: "Keyword rules on the certificate name, awarding body and description (e.g. Northstar Academy → NSE in-house, MOS → Microsoft, IELTS → English); the rest is Other.",
   },
   "Top awarding bodies": {
     whatItShows: "Organisations that issued the most certificates, where an awarding body is recorded.",

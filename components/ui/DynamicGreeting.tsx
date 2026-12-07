@@ -36,17 +36,17 @@ export default function DynamicGreeting() {
   }, []);
 
   return (
-    <div className="tme-greeting" aria-live="polite">
-      <Sparkles size={14} className="tme-greeting-icon" />
+    <div className="greeting-pill" aria-live="polite">
+      <Sparkles size={14} className="greeting-pill-icon" />
       {state ? (
         <span>
           <b>{state.greeting}</b>{" "}
-          <span className="tme-greeting-date">• {state.dateStr}</span>
+          <span className="greeting-pill-date">• {state.dateStr}</span>
         </span>
       ) : (
         <span>
           <b>Welcome, Team!</b>{" "}
-          <span className="tme-greeting-date">
+          <span className="greeting-pill-date">
             • Northstar Education BI Hub
           </span>
         </span>

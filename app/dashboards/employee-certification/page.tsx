@@ -223,7 +223,7 @@ export default async function CertificationPage({ searchParams }: { searchParams
           label="NSE in-house trainings"
           value={t.inhouse}
           icon="cap"
-          hint="MFTL, MEYP, PGCC, MIPD, TDC…"
+          hint="Northstar Academy, workshops…"
           comparison={buildKpiComparison({ current: t.inhouse, previous: prev?.inhouse ?? null, polarity: "up", periodLabel: VS })}
         />
         <KpiCard
@@ -310,7 +310,7 @@ export default async function CertificationPage({ searchParams }: { searchParams
               <Card title="What this means" sub="Read in 10 seconds">
                 <Insight><b>{fmt(t.noYear)}</b> certificates ({pct(t.noYear, t.certs, 0)}) have no readable year, so they are left out of the yearly chart.</Insight>
                 <Insight><b>{fmt(t.notGiven)}</b> rows say "N/A" or similar instead of a certificate name.</Insight>
-                <Insight>Certificate names are typed by hand, so they are grouped by keywords (e.g. MFTL, MEYP and PGCC count as NSE in-house training).</Insight>
+                <Insight>Certificate names are typed by hand, so they are grouped by keywords (e.g. Northstar Academy courses count as NSE in-house training).</Insight>
               </Card>
             </div>
           </StorySection>

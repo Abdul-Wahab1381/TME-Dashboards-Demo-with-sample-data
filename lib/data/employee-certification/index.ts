@@ -5,7 +5,7 @@ import { sampleCertMeta, sampleCertRows } from "@/lib/sample/hr";
 /*
   Employee Certification — live from sample data (HRMS.Employees_Certification, latest upload).
   The table keeps a full copy every upload, so only the latest upload is read.
-  Certificate names are typed by hand ("MFTL", "Microsoft", "N/A"...), so they are grouped into
+  Certificate names are typed by hand ("Northstar Academy", "Microsoft", "N/A"...), so they are grouped into
   categories; repeated rows (same employee, certificate, awarding body and year) count once.
   Personal columns (CNIC, names, father name, phone, emails, marital status) are NEVER selected.
   Cost rule: ONE query (about 80 MB) loads the cleaned rows, cached 12 hours; every filter runs in code.
